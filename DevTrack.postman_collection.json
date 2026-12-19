@@ -1,0 +1,418 @@
+{
+  "info": {
+    "name": "DevTrack",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create reporter",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/reporters/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"name\": \"Sam Lee\",\n  \"email\": \"sam@example.com\",\n  \"team\": \"backend\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Response matches expected JSON\", () => pm.expect(pm.response.json()).to.eql({\"id\":1,\"name\":\"Sam Lee\",\"email\":\"sam@example.com\",\"team\":\"backend\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List reporters",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/reporters/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response matches expected JSON\", () => pm.expect(pm.response.json()).to.eql([{\"id\":1,\"name\":\"Sam Lee\",\"email\":\"sam@example.com\",\"team\":\"backend\"}]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Find reporter",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/reporters/?id=1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response matches expected JSON\", () => pm.expect(pm.response.json()).to.eql({\"id\":1,\"name\":\"Sam Lee\",\"email\":\"sam@example.com\",\"team\":\"backend\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create critical issue",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/issues/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"title\": \"Login button not working on mobile\",\n  \"description\": \"Users on iOS 17 cannot tap the login button\",\n  \"status\": \"open\",\n  \"priority\": \"critical\",\n  \"reporter_id\": 1\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Response matches expected JSON\", () => pm.expect(pm.response.json()).to.eql({\"id\":1,\"title\":\"Login button not working on mobile\",\"description\":\"Users on iOS 17 cannot tap the login button\",\"status\":\"open\",\"priority\":\"critical\",\"reporter_id\":1,\"message\":\"[URGENT] Login button not working on mobile — needs immediate attention\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create low issue",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/issues/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 2,\n  \"title\": \"Login button not working on mobile\",\n  \"description\": \"Users on iOS 17 cannot tap the login button\",\n  \"status\": \"in_progress\",\n  \"priority\": \"low\",\n  \"reporter_id\": 1\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Response matches expected JSON\", () => pm.expect(pm.response.json()).to.eql({\"id\":2,\"title\":\"Login button not working on mobile\",\"description\":\"Users on iOS 17 cannot tap the login button\",\"status\":\"in_progress\",\"priority\":\"low\",\"reporter_id\":1,\"message\":\"Login button not working on mobile — low priority, handle when free\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create medium issue",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/issues/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 3,\n  \"title\": \"Login button not working on mobile\",\n  \"description\": \"Users on iOS 17 cannot tap the login button\",\n  \"status\": \"resolved\",\n  \"priority\": \"medium\",\n  \"reporter_id\": 1\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Response matches expected JSON\", () => pm.expect(pm.response.json()).to.eql({\"id\":3,\"title\":\"Login button not working on mobile\",\"description\":\"Users on iOS 17 cannot tap the login button\",\"status\":\"resolved\",\"priority\":\"medium\",\"reporter_id\":1,\"message\":\"Login button not working on mobile [medium]\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create high issue",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/issues/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 4,\n  \"title\": \"Login button not working on mobile\",\n  \"description\": \"Users on iOS 17 cannot tap the login button\",\n  \"status\": \"closed\",\n  \"priority\": \"high\",\n  \"reporter_id\": 1\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Response matches expected JSON\", () => pm.expect(pm.response.json()).to.eql({\"id\":4,\"title\":\"Login button not working on mobile\",\"description\":\"Users on iOS 17 cannot tap the login button\",\"status\":\"closed\",\"priority\":\"high\",\"reporter_id\":1,\"message\":\"Login button not working on mobile [high]\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List issues",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/issues/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response matches expected JSON\", () => pm.expect(pm.response.json()).to.eql([{\"id\":1,\"title\":\"Login button not working on mobile\",\"description\":\"Users on iOS 17 cannot tap the login button\",\"status\":\"open\",\"priority\":\"critical\",\"reporter_id\":1},{\"id\":2,\"title\":\"Login button not working on mobile\",\"description\":\"Users on iOS 17 cannot tap the login button\",\"status\":\"in_progress\",\"priority\":\"low\",\"reporter_id\":1},{\"id\":3,\"title\":\"Login button not working on mobile\",\"description\":\"Users on iOS 17 cannot tap the login button\",\"status\":\"resolved\",\"priority\":\"medium\",\"reporter_id\":1},{\"id\":4,\"title\":\"Login button not working on mobile\",\"description\":\"Users on iOS 17 cannot tap the login button\",\"status\":\"closed\",\"priority\":\"high\",\"reporter_id\":1}]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Find issue",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/issues/?id=1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response matches expected JSON\", () => pm.expect(pm.response.json()).to.eql({\"id\":1,\"title\":\"Login button not working on mobile\",\"description\":\"Users on iOS 17 cannot tap the login button\",\"status\":\"open\",\"priority\":\"critical\",\"reporter_id\":1}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filter open issues",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/issues/?status=open"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response matches expected JSON\", () => pm.expect(pm.response.json()).to.eql([{\"id\":1,\"title\":\"Login button not working on mobile\",\"description\":\"Users on iOS 17 cannot tap the login button\",\"status\":\"open\",\"priority\":\"critical\",\"reporter_id\":1}]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Missing issue",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/issues/?id=99"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Response matches expected JSON\", () => pm.expect(pm.response.json()).to.eql({\"error\":\"Issue not found\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Title cannot be empty",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/issues/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 5,\n  \"title\": \"\",\n  \"description\": \"Users on iOS 17 cannot tap the login button\",\n  \"status\": \"open\",\n  \"priority\": \"critical\",\n  \"reporter_id\": 1\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Response matches expected JSON\", () => pm.expect(pm.response.json()).to.eql({\"error\":\"Title cannot be empty\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid priority",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/issues/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 5,\n  \"title\": \"Login button not working on mobile\",\n  \"description\": \"Users on iOS 17 cannot tap the login button\",\n  \"status\": \"open\",\n  \"priority\": \"x\",\n  \"reporter_id\": 1\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Response matches expected JSON\", () => pm.expect(pm.response.json()).to.eql({\"error\":\"Invalid priority\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid status",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/issues/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 5,\n  \"title\": \"Login button not working on mobile\",\n  \"description\": \"Users on iOS 17 cannot tap the login button\",\n  \"status\": \"x\",\n  \"priority\": \"critical\",\n  \"reporter_id\": 1\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Response matches expected JSON\", () => pm.expect(pm.response.json()).to.eql({\"error\":\"Invalid status\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reporter not found",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/issues/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 5,\n  \"title\": \"Login button not working on mobile\",\n  \"description\": \"Users on iOS 17 cannot tap the login button\",\n  \"status\": \"open\",\n  \"priority\": \"critical\",\n  \"reporter_id\": 99\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Response matches expected JSON\", () => pm.expect(pm.response.json()).to.eql({\"error\":\"Reporter not found\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Duplicate ID",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/issues/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"title\": \"Login button not working on mobile\",\n  \"description\": \"Users on iOS 17 cannot tap the login button\",\n  \"status\": \"open\",\n  \"priority\": \"critical\",\n  \"reporter_id\": 1\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Response matches expected JSON\", () => pm.expect(pm.response.json()).to.eql({\"error\":\"Duplicate ID\"}));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
